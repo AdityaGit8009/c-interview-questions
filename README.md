@@ -24,3 +24,41 @@ For a positive requested size, store the result in a temporary pointer. On failu
 
 Sketch a dynamically growing array. Explain how you would check for size overflow, handle allocation failure and release the buffer.
 
+
+## Interview follow-ups
+
+### What does sizeof("cat") return?
+
+Four bytes. The string literal includes a terminating zero byte, while strlen("cat") counts three characters.
+
+### Is a three-byte array containing c, a and t a C string?
+
+It needs a terminator to be a C string. With only those three bytes, use a length-aware operation.
+
+### How do char s[] = "cat" and const char *p = "cat" differ?
+
+The array contains a writable copy. The pointer refers to a string literal, and attempting to modify the literal has undefined behavior.
+
+### How do you change a caller's pointer in a function?
+
+Return the new pointer or accept a pointer to the caller's pointer. Assigning to an ordinary pointer parameter changes the local copy.
+
+### How does a linked-list node refer to its own type?
+
+Declare a member such as struct node *next. The pointer has a known size while the structure definition is still incomplete.
+
+### What does p->length mean?
+
+It accesses the length member of the structure or union that p points to. The equivalent expression is (*p).length.
+
+### Why can sizeof(struct S) exceed the sum of its member sizes?
+
+The implementation can insert padding between members and at the end to satisfy alignment requirements.
+
+### What differs between a struct and a union?
+
+Structure members have separate storage. Union members overlap, so a union suits a value with alternative representations. A separate tag can track the active choice.
+
+## Further reading
+
+[GNU C Reference Manual](https://www.gnu.org/software/gnu-c-manual/gnu-c-manual.pdf)
